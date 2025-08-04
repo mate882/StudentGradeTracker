@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+*.sqlite
+*.env
+*.DS_Store
+*.pem
+db.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# If using Django's collectstatic
+/static/
+
+# Virtual environment
+env/
+venv/
+ENV/
+VENV/
+env.bak/
+venv.bak/
+
+# VSCode
+.vscode/
+
+# macOS
+.DS_Store
+
+# JetBrains IDEs
+.idea/
+
+# Coverage reports
+htmlcov/
+.coverage
+.tox/
+.nox/
+.cache
+coverage.xml
+
+# pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+# Pycharm
+*.iml
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# Node (if using npm/yarn for frontend)
+node_modules/
+build/
+dist/
+
+# Gunicorn
+gunicorn.pid
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Logs
+*.log
+
+# System environment files
+.env.local
+.env.*.local
+.envrc
+
+# migrations (optional - include if you want clean migrations always)
+# ** caution: don't ignore migrations in teams unless you know what you're doing **
+# */migrations/
+# !*/migrations/__init__.py
+
+# Media uploads
+/media/
+
+# IDE specific
+*.swp
+*~
+
