@@ -1,0 +1,56 @@
+{% extends 'grades/base.html' %}
+
+{% block title %}Subjects - Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <h1 class="text-white mb-0">
+            <i class="fas fa-book me-2"></i>
+            Subjects
+        </h1>
+        <a href="{% url 'add_subject' %}" class="btn btn-success">
+            <i class="fas fa-plus me-2"></i>Add Subject
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if subjects %}
+            <div class="row">
+                {% for subject in subjects %}
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-book-open me-2 text-primary"></i>
+                                {{ subject.name }}
+                            </h5>
+                            {% if subject.description %}
+                                <p class="card-text text-muted">{{ subject.description|truncatechars:100 }}</p>
+                            {% else %}
+                                <p class="card-text text-muted">No description available.</p>
+                            {% endif %}
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                Added {{ subject.created_at|date:"M d, Y" }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-book fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No subjects found</h4>
+                <p class="text-muted">Start by adding some subjects to organize your grades.</p>
+                <a href="{% url 'add_subject' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Add First Subject
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

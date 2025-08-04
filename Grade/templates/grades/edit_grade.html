@@ -1,0 +1,72 @@
+{% extends 'grades/base.html' %}
+
+{% block title %}Edit Grade - Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white mb-0">
+            <i class="fas fa-edit me-2"></i>
+            Edit Grade
+        </h1>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8 col-sm-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>
+                    Update Grade Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3 p-3 bg-light rounded">
+                    <strong>Current Grade:</strong> 
+                    {{ grade.student.name }} - {{ grade.subject.name }} - {{ grade.score }}%
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.student.id_for_label }}" class="form-label">
+                            <i class="fas fa-user me-1"></i>Student
+                        </label>
+                        {{ form.student }}
+                        {% if form.student.errors %}
+                            <div class="text-danger mt-1">{{ form.student.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.subject.id_for_label }}" class="form-label">
+                            <i class="fas fa-book me-1"></i>Subject
+                        </label>
+                        {{ form.subject }}
+                        {% if form.subject.errors %}
+                            <div class="text-danger mt-1">{{ form.subject.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.score.id_for_label }}" class="form-label">
+                            <i class="fas fa-percentage me-1"></i>Score (0-100)
+                        </label>
+                        {{ form.score }}
+                        {% if form.score.errors %}
+                            <div class="text-danger mt-1">{{ form.score.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Enter a score between 0 and 100</div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'grade_list' %}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-info">
+                            <i class="fas fa-save me-1"></i>Update Grade
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

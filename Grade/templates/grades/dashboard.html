@@ -1,0 +1,186 @@
+{% extends 'grades/base.html' %}
+
+{% block title %}Dashboard - Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>
+            Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stats-card">
+            <i class="fas fa-users fa-2x mb-3"></i>
+            <h3>{{ total_students }}</h3>
+            <p class="mb-0">Total Students</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stats-card">
+            <i class="fas fa-book fa-2x mb-3"></i>
+            <h3>{{ total_subjects }}</h3>
+            <p class="mb-0">Total Subjects</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stats-card">
+            <i class="fas fa-chart-line fa-2x mb-3"></i>
+            <h3>{{ total_grades }}</h3>
+            <p class="mb-0">Total Grades</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stats-card">
+            <i class="fas fa-trophy fa-2x mb-3"></i>
+            <h3>{% if top_students %}{{ top_students.0.avg_score|floatformat:1 }}%{% else %}0%{% endif %}</h3>
+            <p class="mb-0">Top Score</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Grades -->
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock me-2"></i>
+                    Recent Grades
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_grades %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Subject</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for grade in recent_grades %}
+                                <tr>
+                                    <td>{{ grade.student.name }}</td>
+                                    <td>{{ grade.subject.name }}</td>
+                                    <td>
+                                        <span class="grade-badge
+                                            {% if grade.score >= 90 %}grade-excellent
+                                            {% elif grade.score >= 75 %}grade-good
+                                            {% elif grade.score >= 60 %}grade-average
+                                            {% else %}grade-poor{% endif %}">
+                                            {{ grade.score }}%
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No grades recorded yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Students -->
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-star me-2"></i>
+                    Top Performing Students
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if top_students %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Average</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in top_students %}
+                                <tr>
+                                    <td>
+                                        {% if forloop.counter == 1 %}
+                                            <i class="fas fa-trophy text-warning"></i>
+                                        {% elif forloop.counter == 2 %}
+                                            <i class="fas fa-medal text-secondary"></i>
+                                        {% elif forloop.counter == 3 %}
+                                            <i class="fas fa-award text-warning"></i>
+                                        {% else %}
+                                            {{ forloop.counter }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ student.name }}</td>
+                                    <td>{{ student.class_name }}</td>
+                                    <td>
+                                        <span class="grade-badge grade-excellent">
+                                            {{ student.avg_score|floatformat:1 }}%
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No student data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-2">
+                        <a href="{% url 'add_student' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus me-2"></i>Add Student
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-2">
+                        <a href="{% url 'add_subject' %}" class="btn btn-success w-100">
+                            <i class="fas fa-book-open me-2"></i>Add Subject
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-2">
+                        <a href="{% url 'add_grade' %}" class="btn btn-warning w-100">
+                            <i class="fas fa-plus-circle me-2"></i>Add Grade
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-2">
+                        <a href="{% url 'grade_list' %}" class="btn btn-info w-100">
+                            <i class="fas fa-list me-2"></i>View All Grades
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
